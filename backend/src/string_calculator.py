@@ -4,6 +4,7 @@ def add(numbers: str) -> int:
     if "," not in numbers and "\n" not in numbers:
         return int(numbers)
 
-    # simple comma split (handles any number of comma-separated values)
-    parts = [p for p in numbers.split(",") if p != ""]
+    # treat newline as comma
+    normalized = numbers.replace("\n", ",")
+    parts = [p for p in normalized.split(",") if p != ""]
     return sum(int(p) for p in parts)
