@@ -18,3 +18,7 @@ def test_unknown_amount_of_numbers():
 def test_newline_between_numbers():
     assert add("1\n2,3") == 6
     assert add("4\n5\n6") == 15
+
+def test_custom_single_char_delimiter():
+    assert add("//;\n1;2") == 3
+    assert add("//|\n2|3|4") == 9
