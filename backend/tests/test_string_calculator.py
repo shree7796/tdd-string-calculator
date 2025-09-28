@@ -6,3 +6,11 @@ def test_empty_string_returns_zero():
 def test_single_number_returns_value():
     assert add("1") == 1
     assert add("42") == 42
+
+def test_two_numbers_comma_separated():
+    assert add("1,5") == 6
+    assert add("10,20") == 30
+
+def test_unknown_amount_of_numbers():
+    assert add("1,2,3,4") == 10
+    assert add("5,5,5,5,5") == 25
