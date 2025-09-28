@@ -16,6 +16,8 @@ def add(numbers: str) -> int:
         n = int(numbers)
         if n < 0:
             raise ValueError("negative numbers not allowed " + str(n))
+        if n > 1000:   # ✅ ignore numbers greater than 1000
+            return 0
         return n
 
     tokens, _ = _split_and_normalize(numbers)
@@ -28,7 +30,7 @@ def add(numbers: str) -> int:
         n = int(tok)
         if n < 0:
             negatives.append(n)
-        else:
+        elif n <= 1000:   # ✅ ignore >1000
             nums.append(n)
 
     if negatives:
