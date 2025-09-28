@@ -14,3 +14,7 @@ def test_two_numbers_comma_separated():
 def test_unknown_amount_of_numbers():
     assert add("1,2,3,4") == 10
     assert add("5,5,5,5,5") == 25
+
+def test_newline_between_numbers():
+    assert add("1\n2,3") == 6
+    assert add("4\n5\n6") == 15
