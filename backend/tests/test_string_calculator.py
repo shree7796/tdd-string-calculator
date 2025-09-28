@@ -22,3 +22,13 @@ def test_newline_between_numbers():
 def test_custom_single_char_delimiter():
     assert add("//;\n1;2") == 3
     assert add("//|\n2|3|4") == 9
+
+def test_negative_numbers_raise_with_message():
+    with pytest.raises(ValueError) as exc:
+        add("-1")
+    assert str(exc.value) == "negative numbers not allowed -1"
+
+def test_multiple_negative_numbers_message():
+    with pytest.raises(ValueError) as exc:
+        add("2,-4,3,-5")
+    assert str(exc.value) == "negative numbers not allowed -4,-5"
