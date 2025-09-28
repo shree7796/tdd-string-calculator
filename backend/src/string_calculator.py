@@ -22,7 +22,7 @@ def add(numbers: str) -> int:
         n = int(tok)
         if n < 0:
             negatives.append(n)
-        elif n <= 1000:   # ✅ ignore >1000
+        elif n <= 1000:   # ignore >1000
             nums.append(n)
 
     if negatives:
