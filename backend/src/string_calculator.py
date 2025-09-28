@@ -11,9 +11,12 @@ def add(numbers: str) -> int:
     if numbers is None or numbers == "":
         return 0
 
-    # single number quick path
+    # single number quick path — but ensure negatives raise
     if "," not in numbers and "\n" not in numbers and not numbers.startswith("//"):
-        return int(numbers)
+        n = int(numbers)
+        if n < 0:
+            raise ValueError("negative numbers not allowed " + str(n))
+        return n
 
     tokens, _ = _split_and_normalize(numbers)
     nums = []
